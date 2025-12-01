@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{68E2C8B8-9393-4D2A-812A-58FA1C65AA5A}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Server\HTTPServer.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Client\ClientApp.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="HTTPServer">
+        <MSBuild Projects="Server\HTTPServer.dproj"/>
+    </Target>
+    <Target Name="HTTPServer:Clean">
+        <MSBuild Projects="Server\HTTPServer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="HTTPServer:Make">
+        <MSBuild Projects="Server\HTTPServer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ClientApp">
+        <MSBuild Projects="Client\ClientApp.dproj"/>
+    </Target>
+    <Target Name="ClientApp:Clean">
+        <MSBuild Projects="Client\ClientApp.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ClientApp:Make">
+        <MSBuild Projects="Client\ClientApp.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="HTTPServer;ClientApp"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="HTTPServer:Clean;ClientApp:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="HTTPServer:Make;ClientApp:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
